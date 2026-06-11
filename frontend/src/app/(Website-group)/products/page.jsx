@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useRef, useEffect } from "react";
+import { useState, useMemo, useRef, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -48,6 +48,14 @@ function ListingCard({ product }) {
 
 // ─── Main page ────────────────────────────────────────────────────────────────
 export default function ProductsPage() {
+  return (
+    <Suspense fallback={<div className="w-full min-h-screen bg-white" />}>
+      <ProductsContent />
+    </Suspense>
+  );
+}
+
+function ProductsContent() {
   const searchParams = useSearchParams();
   const initialCat = searchParams.get("category") || "all";
 

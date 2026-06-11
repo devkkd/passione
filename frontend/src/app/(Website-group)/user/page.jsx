@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useUser } from "@/Context/UserContext";
@@ -258,6 +258,14 @@ function Dashboard({ user }) {
 
 // ─── Main page ────────────────────────────────────────────────────────────────
 export default function UserPage() {
+  return (
+    <Suspense fallback={<div className="w-full min-h-screen bg-white" />}>
+      <UserContent />
+    </Suspense>
+  );
+}
+
+function UserContent() {
   const { user } = useUser();
   const searchParams = useSearchParams();
   const router = useRouter();
